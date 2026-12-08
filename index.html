@@ -234,10 +234,10 @@ function updateToday(){
  const dayText=lunarDay<=10?'mùng '+lunarDay:'ngày '+lunarDay;
 
  document.getElementById('todayDate').textContent=
-  'Hôm nay: '+dayText+
+  ''+dayText+
   ' tháng '+lunarMonth+
   (leap?' nhuận':'')+
-  ' năm '+lunarYear+' âm lịch · '+
+  ' năm '+lunarYear+' · '+
   weekday+', '+solarDate;
 }
 
