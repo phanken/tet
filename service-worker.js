@@ -1,4 +1,4 @@
-const CACHE_NAME = "lich-tet-dinh-mui-2027-v1";
+const CACHE_NAME = "lich-tet-dinh-mui-2027-v2";
 const APP_FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png",
