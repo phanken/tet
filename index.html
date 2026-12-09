@@ -10,103 +10,257 @@
 <link rel="icon" href="./icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Lịch Tết - Đinh Mùi 2027</title>
+
 <style>
 *{box-sizing:border-box}
 :root{--red:#b52222;--gold:#e9c56d;--paper:#f7f0df;--ink:#665b4d}
 html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
 body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:14px;background:#e9e6df;color:var(--ink);overflow-x:hidden}
-.poster{position:relative;width:min(100%,420px);min-height:min(790px,calc(100dvh - 28px));overflow:hidden;border:1px solid #dfd2b8;border-radius:16px;background:linear-gradient(155deg,#fbf7ec 0%,#f4ead5 100%);box-shadow:0 10px 28px #55452a26,inset 0 0 0 5px #fff8;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+.poster{
+ position:relative;width:min(100%,420px);
+ min-height:min(790px,calc(100dvh - 28px));
+ overflow:hidden;border:1px solid #dfd2b8;border-radius:16px;
+ background:linear-gradient(155deg,#fbf7ec 0%,#f4ead5 100%);
+ box-shadow:0 10px 28px #55452a26,inset 0 0 0 5px #fff8;
+ display:flex;flex-direction:column;align-items:center;text-align:center
+}
+
 .topbar{width:100%;padding:17px 12px 15px;background:var(--red);color:var(--gold);font-size:14px;font-weight:800;letter-spacing:3px;text-transform:uppercase;z-index:2}
 .content{z-index:2;width:100%;padding:0 18px;margin:auto 0}
 .overline{margin-top:36px;font-size:18px;letter-spacing:5px}
-.days{margin:0;color:var(--red);font-size:clamp(112px,32vw,158px);line-height:1.05;font-weight:900;letter-spacing:-8px;transition:transform .22s ease,opacity .22s ease}
+
+/* Số ngày */
+.days{
+ position:relative;margin:0;color:var(--red);
+ font-size:clamp(112px,32vw,158px);
+ line-height:1.05;font-weight:900;letter-spacing:-8px;
+ transition:transform .22s ease,opacity .22s ease;
+ transform-style:preserve-3d;overflow:visible
+}
 .days.tick{transform:scale(1.035);opacity:.82}
+
+/* Tờ lịch cũ */
+.calendar-page{
+ position:absolute;inset:0;z-index:2;
+ display:flex;align-items:center;justify-content:center;
+ color:var(--red);font:inherit;letter-spacing:inherit;line-height:inherit;
+ background:linear-gradient(155deg,#fffaf0 0%,#f1e5ce 100%);
+ border:1px solid #dfd2b8;border-radius:8px;
+ box-shadow:0 7px 14px rgba(70,50,20,.2);
+ transform-origin:top center;backface-visibility:hidden;
+ pointer-events:none;
+ animation:peelCalendar .85s cubic-bezier(.55,.05,.3,1) forwards
+}
+
+@keyframes peelCalendar{
+ 0%{transform:perspective(700px) rotateX(0deg);opacity:1}
+ 65%{transform:perspective(700px) rotateX(-100deg);opacity:1}
+ 100%{transform:perspective(700px) rotateX(-115deg);opacity:0}
+}
+
 .subtitle{margin:8px 0 12px;color:var(--red);font-size:clamp(23px,6vw,29px);font-weight:800}
 .clock{font-size:20px;margin:0 0 8px;font-variant-numeric:tabular-nums}
 .date{font-size:14px;line-height:1.5;margin:0 auto}
 .message{color:var(--red);font-weight:800;font-size:23px;margin:15px 0 54px}
 .footer{z-index:2;margin:0 0 22px;font-size:11px;color:#8d7b62;letter-spacing:1px}
 .brand{display:inline-block;background:var(--red);color:white;font-size:9px;font-weight:bold;padding:3px 5px;border-radius:3px;margin-right:5px}
+
 .flower{position:absolute;width:54px;height:54px;opacity:.95;animation:sway 4s ease-in-out infinite;transform-origin:50% 50%}
 .flower.small{width:32px;height:32px}
-.f1{left:8px;top:54px}.f2{left:67px;top:47px;animation-delay:-1s}.f3{right:25px;top:68px;animation-delay:-2s}.f4{left:0;top:145px;animation-delay:-.5s}.f5{right:-2px;bottom:105px;animation-delay:-1.5s}.f6{left:14px;bottom:38px;animation-delay:-2.5s}.f7{right:12px;bottom:8px;width:62px;height:62px;animation-delay:-.8s}.f8{left:74%;bottom:12px;width:38px;height:38px;animation-delay:-1.8s}
+.f1{left:8px;top:54px}
+.f2{left:67px;top:47px;animation-delay:-1s}
+.f3{right:25px;top:68px;animation-delay:-2s}
+.f4{left:0;top:145px;animation-delay:-.5s}
+.f5{right:-2px;bottom:105px;animation-delay:-1.5s}
+.f6{left:14px;bottom:38px;animation-delay:-2.5s}
+.f7{right:12px;bottom:8px;width:62px;height:62px;animation-delay:-.8s}
+.f8{left:74%;bottom:12px;width:38px;height:38px;animation-delay:-1.8s}
 .flower svg{width:100%;height:100%;filter:drop-shadow(0 1px 1px #8b651b20)}
-@keyframes sway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(8deg) translateY(-4px)}}
+
+@keyframes sway{
+ 0%,100%{transform:rotate(-7deg) translateY(0)}
+ 50%{transform:rotate(8deg) translateY(-4px)}
+}
+
 #petals,#sparkles,#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#petals{z-index:1}#sparkles{z-index:1;opacity:.7}#fireworks{z-index:3}
-.install{position:absolute;z-index:5;top:65px;right:12px;border:1px solid #d6b45f;border-radius:20px;background:#fff8e8;color:#9f241f;padding:7px 11px;font-weight:700;font-size:12px;display:none}
+#petals{z-index:1}
+#sparkles{z-index:1;opacity:.7}
+#fireworks{z-index:3}
+
+.install{
+ position:absolute;z-index:5;top:65px;right:12px;
+ border:1px solid #d6b45f;border-radius:20px;
+ background:#fff8e8;color:#9f241f;
+ padding:7px 11px;font-weight:700;font-size:12px;display:none
+}
 .install.show{display:block}
-@media(max-width:380px){body{padding:8px}.poster{min-height:calc(100dvh - 16px)}.message{font-size:20px;margin-bottom:44px}.date{font-size:12px}.topbar{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media(max-width:380px){
+ body{padding:8px}
+ .poster{min-height:calc(100dvh - 16px)}
+ .message{font-size:20px;margin-bottom:44px}
+ .date{font-size:12px}
+ .topbar{font-size:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
 <main class="poster" aria-label="Lịch đếm ngược Tết Đinh Mùi 2027">
-  <div class="topbar">LỊCH TẾT · ĐINH MÙI 2027</div>
-  <button class="install" id="installBtn" type="button">Cài ứng dụng</button>
-  <canvas id="petals"></canvas><canvas id="sparkles"></canvas><canvas id="fireworks"></canvas>
 
-  <div class="flower f1"><svg viewBox="0 0 100 100"><g fill="#e2ad28"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#9d6c17"/></svg></div>
-  <div class="flower small f2"><svg viewBox="0 0 100 100"><g fill="#e9bd54"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
-  <div class="flower small f3"><svg viewBox="0 0 100 100"><g fill="#e9bd54"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
-  <div class="flower small f4"><svg viewBox="0 0 100 100"><g fill="#e4b64a"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
-  <div class="flower small f5"><svg viewBox="0 0 100 100"><g fill="#e7b63c"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
-  <div class="flower small f6"><svg viewBox="0 0 100 100"><g fill="#e8bd5c"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
-  <div class="flower f7"><svg viewBox="0 0 100 100"><g fill="#e2ad28"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#9d6c17"/></svg></div>
-  <div class="flower f8"><svg viewBox="0 0 100 100"><g fill="#e7b63c"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
+<div class="topbar">LỊCH TẾT · ĐINH MÙI 2027</div>
+<button class="install" id="installBtn" type="button">Cài ứng dụng</button>
 
-  <section class="content">
-    <div class="overline">CÒN</div><h1 class="days" id="days">--</h1>
-    <div class="subtitle">ngày nữa là Tết</div>
-    <p class="clock" id="clock">-- giờ -- phút -- giây</p>
-    <p class="date" id="todayDate">Đang cập nhật ngày...</p>
-    <p class="message" id="message">Sắp Tết rồi, về nhà thôi!</p>
-  </section>
-  <footer class="footer"><span class="brand">TẾT</span> LỊCH ĐẾM NGƯỢC TẾT 2027</footer>
+<canvas id="petals"></canvas>
+<canvas id="sparkles"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div class="flower f1"><svg viewBox="0 0 100 100"><g fill="#e2ad28"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#9d6c17"/></svg></div>
+
+<div class="flower small f2"><svg viewBox="0 0 100 100"><g fill="#e9bd54"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
+
+<div class="flower small f3"><svg viewBox="0 0 100 100"><g fill="#e9bd54"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
+
+<div class="flower small f4"><svg viewBox="0 0 100 100"><g fill="#e4b64a"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
+
+<div class="flower small f5"><svg viewBox="0 0 100 100"><g fill="#e7b63c"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
+
+<div class="flower small f6"><svg viewBox="0 0 100 100"><g fill="#e8bd5c"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
+
+<div class="flower f7"><svg viewBox="0 0 100 100"><g fill="#e2ad28"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#9d6c17"/></svg></div>
+
+<div class="flower f8"><svg viewBox="0 0 100 100"><g fill="#e7b63c"><ellipse cx="50" cy="20" rx="17" ry="25"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(72 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(144 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(216 50 50)"/><ellipse cx="50" cy="20" rx="17" ry="25" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#b47b20"/></svg></div>
+
+<section class="content">
+ <div class="overline">CÒN</div>
+ <h1 class="days" id="days">--</h1>
+ <div class="subtitle">ngày nữa là Tết</div>
+ <p class="clock" id="clock">-- giờ -- phút -- giây</p>
+ <p class="date" id="todayDate">Đang cập nhật ngày...</p>
+ <p class="message" id="message">Sắp Tết rồi, về nhà thôi!</p>
+</section>
+
+<footer class="footer"><span class="brand">TẾT</span> LỊCH ĐẾM NGƯỢC TẾT 2027</footer>
 </main>
 
 <script>
+/* ĐẾM NGƯỢC TẾT */
+
 const target=new Date('2027-02-06T00:00:00+07:00').getTime();
-const daysEl=document.getElementById('days'),clockEl=document.getElementById('clock'),messageEl=document.getElementById('message');
-const pad=n=>String(n).padStart(2,'0');let lastDays=null;
+const daysEl=document.getElementById('days');
+const clockEl=document.getElementById('clock');
+const messageEl=document.getElementById('message');
+const todayDateEl=document.getElementById('todayDate');
+
+const pad=n=>String(n).padStart(2,'0');
+let lastDays=null;
+
+function peelCalendar(){
+ const oldPage=document.createElement('span');
+ oldPage.className='calendar-page';
+ oldPage.textContent=daysEl.textContent;
+ daysEl.appendChild(oldPage);
+
+ oldPage.addEventListener('animationend',()=>{
+  oldPage.remove();
+ },{once:true});
+
+ // Dự phòng trường hợp trình duyệt không phát animationend
+ setTimeout(()=>{
+  if(oldPage.isConnected)oldPage.remove();
+ },1100);
+}
 
 function updateCountdown(){
  const diff=target-Date.now();
- if(diff<=0){daysEl.textContent='0';clockEl.textContent='Chúc mừng năm mới!';messageEl.textContent='Chúc mừng năm mới Đinh Mùi!';return}
- const s=Math.floor(diff/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
- if(lastDays!==d){daysEl.textContent=d;daysEl.classList.remove('tick');void daysEl.offsetWidth;daysEl.classList.add('tick');setTimeout(()=>daysEl.classList.remove('tick'),230);lastDays=d}
+
+ if(diff<=0){
+  if(daysEl.textContent!=='0'){
+   daysEl.textContent='0';
+   peelCalendar();
+  }
+  clockEl.textContent='Chúc mừng năm mới!';
+  messageEl.textContent='Chúc mừng năm mới Đinh Mùi!';
+  return;
+ }
+
+ const s=Math.floor(diff/1000);
+ const d=Math.floor(s/86400);
+ const h=Math.floor(s%86400/3600);
+ const m=Math.floor(s%3600/60);
+ const sec=s%60;
+
+ if(lastDays!==d){
+  const oldDays=daysEl.textContent;
+  daysEl.textContent=d;
+
+  // Bóc lịch khi số ngày thay đổi
+  if(lastDays!==null && oldDays!==String(d)){
+   peelCalendar();
+  }
+
+  daysEl.classList.remove('tick');
+  void daysEl.offsetWidth;
+  daysEl.classList.add('tick');
+
+  setTimeout(()=>daysEl.classList.remove('tick'),230);
+  lastDays=d;
+ }
+
  clockEl.textContent=`${pad(h)} giờ ${pad(m)} phút ${pad(sec)} giây`;
 }
 
-// ================================
-// TÍNH NGÀY ÂM LỊCH VIỆT NAM
-// ================================
+/* Cập nhật ngày và giờ trước */
+updateCountdown();
 
-function INT(d){return Math.floor(d)}
+/* Mỗi lần truy cập / tải lại / quay lại trang đều bóc lịch */
+window.addEventListener('pageshow',()=>{
+ requestAnimationFrame(()=>{
+  peelCalendar();
+ });
+});
+
+setInterval(updateCountdown,1000);
+
+
+/* LỊCH ÂM VIỆT NAM */
+
+const PI=Math.PI;
 
 function jdFromDate(dd,mm,yy){
- const a=INT((14-mm)/12);
- const y=yy+4800-a;
- const m=mm+12*a-3;
- let jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-INT(y/100)+INT(y/400)-32045;
+ let a=Math.floor((14-mm)/12);
+ let y=yy+4800-a;
+ let m=mm+12*a-3;
+
+ let jd=dd+Math.floor((153*m+2)/5)+365*y+
+  Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045;
+
  if(jd<2299161){
-  jd=dd+INT((153*m+2)/5)+365*y+INT(y/4)-32083;
+  jd=dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-32083;
  }
  return jd;
 }
 
-function newMoon(k){
- const T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;
+function getNewMoonDay(k,timeZone){
+ const T=k/1236.85,T2=T*T,T3=T2*T,dr=PI/180;
  let Jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;
  Jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+
  const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;
  const Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;
  const F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
- let C1=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr);
+
+ let C1=(0.1734-0.000393*T)*Math.sin(M*dr);
+ C1+=0.0021*Math.sin(2*dr*M);
  C1-=0.4068*Math.sin(Mpr*dr);
- C1+=0.0161*Math.sin(2*Mpr*dr);
- C1-=0.0004*Math.sin(3*Mpr*dr);
- C1+=0.0104*Math.sin(2*F*dr);
+ C1+=0.0161*Math.sin(2*dr*Mpr);
+ C1-=0.0004*Math.sin(3*dr*Mpr);
+ C1+=0.0104*Math.sin(2*dr*F);
  C1-=0.0051*Math.sin((M+Mpr)*dr);
  C1-=0.0074*Math.sin((M-Mpr)*dr);
  C1+=0.0004*Math.sin((2*F+M)*dr);
@@ -114,56 +268,58 @@ function newMoon(k){
  C1-=0.0006*Math.sin((2*F+Mpr)*dr);
  C1+=0.0010*Math.sin((2*F-Mpr)*dr);
  C1+=0.0005*Math.sin((2*Mpr+M)*dr);
+
  let deltaT;
  if(T<-11){
   deltaT=0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3;
  }else{
   deltaT=-0.000278+0.000265*T+0.000262*T2;
  }
- return Jd1+C1-deltaT;
+
+ return Math.floor(Jd1+C1-deltaT+0.5+timeZone/24);
 }
 
-function getNewMoonDay(k,timeZone){
- return INT(newMoon(k)+0.5+timeZone/24);
-}
-
-function getSunLongitude(dayNumber,timeZone){
- const T=(dayNumber-2451545.5-timeZone/24)/36525;
- const T2=T*T,dr=Math.PI/180;
+function getSunLongitude(jdn,timeZone){
+ const T=(jdn-2451545.5-timeZone/24)/36525;
+ const T2=T*T,dr=PI/180;
  const M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
  const L0=280.46645+36000.76983*T+0.0003032*T2;
+
  let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M);
  DL+=(0.019993-0.000101*T)*Math.sin(2*dr*M);
  DL+=0.000290*Math.sin(3*dr*M);
+
  let L=(L0+DL)*dr;
- L-=Math.PI*2*INT(L/(Math.PI*2));
- return INT(L/Math.PI*6);
+ L-=PI*2*Math.floor(L/(PI*2));
+ return Math.floor(L/PI*6);
 }
 
 function getLunarMonth11(yy,timeZone){
  const off=jdFromDate(31,12,yy)-2415021;
- const k=INT(off/29.530588853);
+ const k=Math.floor(off/29.530588853);
  let nm=getNewMoonDay(k,timeZone);
- const sunLong=getSunLongitude(nm,timeZone);
- if(sunLong>=9)nm=getNewMoonDay(k-1,timeZone);
+ if(getSunLongitude(nm,timeZone)>=9)nm=getNewMoonDay(k-1,timeZone);
  return nm;
 }
 
 function getLeapMonthOffset(a11,timeZone){
- const k=INT(0.5+(a11-2415021.076998695)/29.530588853);
+ const k=Math.floor(0.5+(a11-2415021.076998695)/29.530588853);
  let last=0,i=1;
  let arc=getSunLongitude(getNewMoonDay(k+i,timeZone),timeZone);
+
  do{
   last=arc;
   i++;
   arc=getSunLongitude(getNewMoonDay(k+i,timeZone),timeZone);
  }while(arc!==last&&i<14);
+
  return i-1;
 }
 
-function convertSolarToLunar(dd,mm,yy,timeZone=7){
+function convertSolar2Lunar(dd,mm,yy,timeZone){
  const dayNumber=jdFromDate(dd,mm,yy);
- const k=INT((dayNumber-2415021.076998695)/29.530588853);
+ const k=Math.floor((dayNumber-2415021.076998695)/29.530588853);
+
  let monthStart=getNewMoonDay(k+1,timeZone);
  if(monthStart>dayNumber)monthStart=getNewMoonDay(k,timeZone);
 
@@ -180,9 +336,9 @@ function convertSolarToLunar(dd,mm,yy,timeZone=7){
  }
 
  const lunarDay=dayNumber-monthStart+1;
- const diff=INT((monthStart-a11)/29);
- let lunarLeap=0;
+ const diff=Math.floor((monthStart-a11)/29);
  let lunarMonth=diff+11;
+ let lunarLeap=0;
 
  if(b11-a11>365){
   const leapMonthDiff=getLeapMonthOffset(a11,timeZone);
@@ -198,81 +354,177 @@ function convertSolarToLunar(dd,mm,yy,timeZone=7){
  return [lunarDay,lunarMonth,lunarYear,lunarLeap];
 }
 
-// ================================
-// HIỂN THỊ NGÀY ÂM VÀ NGÀY DƯƠNG
-// ================================
-
-function updateToday(){
+function updateTodayDate(){
  const now=new Date();
+ const vnDate=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh'}));
 
- const parts=new Intl.DateTimeFormat('en-GB',{
-  timeZone:'Asia/Ho_Chi_Minh',
-  day:'numeric',month:'numeric',year:'numeric'
- }).formatToParts(now);
+ const dd=vnDate.getDate();
+ const mm=vnDate.getMonth()+1;
+ const yyyy=vnDate.getFullYear();
 
- const getPart=type=>Number(parts.find(p=>p.type===type).value);
- const dd=getPart('day');
- const mm=getPart('month');
- const yy=getPart('year');
+ const lunar=convertSolar2Lunar(dd,mm,yyyy,7);
+ const weekdays=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 
- const lunar=convertSolarToLunar(dd,mm,yy,7);
- const lunarDay=lunar[0];
- const lunarMonth=lunar[1];
- const lunarYear=lunar[2];
- const leap=lunar[3];
-
- const weekday=new Intl.DateTimeFormat('vi-VN',{
-  timeZone:'Asia/Ho_Chi_Minh',
-  weekday:'long'
- }).format(now);
-
- const solarDate=new Intl.DateTimeFormat('vi-VN',{
-  timeZone:'Asia/Ho_Chi_Minh',
-  day:'2-digit',month:'2-digit',year:'numeric'
- }).format(now);
-
- const dayText=lunarDay<=10?'mùng '+lunarDay:'ngày '+lunarDay;
-
- document.getElementById('todayDate').textContent=
-  ''+dayText+
-  ' tháng '+lunarMonth+
-  (leap?' nhuận':'')+
-  ' năm '+lunarYear+' · '+
-  weekday+', '+solarDate;
+ todayDateEl.textContent=
+  `Hôm nay: ${lunar[0]}/${lunar[1]} âm lịch · ${weekdays[vnDate.getDay()]}, ${pad(dd)}/${pad(mm)}/${yyyy} dương lịch`;
 }
 
-updateCountdown();
-updateToday();
-setInterval(updateCountdown,1000);
-setInterval(updateToday,60000);
+updateTodayDate();
 
-// Canvas effects: falling yellow apricot petals, soft glints, occasional corner fireworks.
+
+/* HOA MAI RƠI VÀ ÁNH SÁNG */
+
 const poster=document.querySelector('.poster');
-function setupCanvas(id){const c=document.getElementById(id),ctx=c.getContext('2d');function size(){const r=poster.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);c.width=r.width*dpr;c.height=r.height*dpr;c.style.width=r.width+'px';c.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}size();new ResizeObserver(size).observe(poster);return {c,ctx,get w(){return c.clientWidth},get h(){return c.clientHeight}}}
-const pet=setupCanvas('petals'),spark=setupCanvas('sparkles'),fire=setupCanvas('fireworks');
+
+function setupCanvas(id){
+ const c=document.getElementById(id);
+ const ctx=c.getContext('2d');
+
+ function size(){
+  const r=poster.getBoundingClientRect();
+  const dpr=Math.min(devicePixelRatio||1,2);
+  c.width=r.width*dpr;
+  c.height=r.height*dpr;
+  c.style.width=r.width+'px';
+  c.style.height=r.height+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+
+ size();
+ new ResizeObserver(size).observe(poster);
+
+ return{
+  c,ctx,
+  get w(){return c.clientWidth},
+  get h(){return c.clientHeight}
+ };
+}
+
+const pet=setupCanvas('petals');
+const spark=setupCanvas('sparkles');
+const fire=setupCanvas('fireworks');
 const rand=(a,b)=>Math.random()*(b-a)+a;
-const petals=Array.from({length:13},()=>({x:rand(0,pet.w),y:rand(0,pet.h),r:rand(2.5,5),v:rand(.35,1),dr:rand(-.35,.35),rot:rand(0,6.28),spin:rand(-.025,.025)}));
-const glints=Array.from({length:22},()=>({x:rand(0,spark.w),y:rand(0,spark.h),p:rand(0,6.28),r:rand(1,2.2)}));
+
+const petals=Array.from({length:13},()=>({
+ x:rand(0,pet.w),y:rand(0,pet.h),
+ r:rand(2.5,5),v:rand(.35,1),
+ dr:rand(-.35,.35),rot:rand(0,6.28),spin:rand(-.025,.025)
+}));
+
+const glints=Array.from({length:22},()=>({
+ x:rand(0,spark.w),y:rand(0,spark.h),
+ p:rand(0,6.28),r:rand(1,2.2)
+}));
 
 function draw(){
- const p=pet.ctx;p.clearRect(0,0,pet.w,pet.h);
- petals.forEach(o=>{o.y+=o.v;o.x+=o.dr+Math.sin(o.y/35)*.25;o.rot+=o.spin;if(o.y>pet.h+10){o.y=-10;o.x=rand(0,pet.w)}p.save();p.translate(o.x,o.y);p.rotate(o.rot);p.fillStyle='rgba(226,173,40,.72)';p.beginPath();p.ellipse(0,0,o.r*.65,o.r*1.35,0,0,Math.PI*2);p.fill();p.restore()});
- const s=spark.ctx;s.clearRect(0,0,spark.w,spark.h);glints.forEach(o=>{o.p+=.025;const a=(Math.sin(o.p)+1)/2*.45;s.fillStyle=`rgba(255,202,83,${a})`;s.beginPath();s.arc(o.x,o.y,o.r*(.7+a),0,Math.PI*2);s.fill()});
- requestAnimationFrame(draw)
+ const p=pet.ctx;
+ p.clearRect(0,0,pet.w,pet.h);
+
+ petals.forEach(o=>{
+  o.y+=o.v;
+  o.x+=o.dr+Math.sin(o.y/35)*.25;
+  o.rot+=o.spin;
+
+  if(o.y>pet.h+10){
+   o.y=-10;
+   o.x=rand(0,pet.w);
+  }
+
+  p.save();
+  p.translate(o.x,o.y);
+  p.rotate(o.rot);
+  p.fillStyle='rgba(226,173,40,.72)';
+  p.beginPath();
+  p.ellipse(0,0,o.r*.65,o.r*1.35,0,0,Math.PI*2);
+  p.fill();
+  p.restore();
+ });
+
+ const s=spark.ctx;
+ s.clearRect(0,0,spark.w,spark.h);
+
+ glints.forEach(o=>{
+  o.p+=.025;
+  const a=(Math.sin(o.p)+1)/2*.45;
+  s.fillStyle=`rgba(255,202,83,${a})`;
+  s.beginPath();
+  s.arc(o.x,o.y,o.r*(.7+a),0,Math.PI*2);
+  s.fill();
+ });
+
+ requestAnimationFrame(draw);
 }
 draw();
 
+
+/* PHÁO HOA */
+
 let bursts=[];
-function burst(){const x=Math.random()<.5?rand(35,100):rand(fire.w-100,fire.w-35),y=rand(95,fire.h*.55),hue=rand(35,48);for(let i=0;i<34;i++){const a=i/34*Math.PI*2,v=rand(1,2.5);bursts.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:rand(28,43),hue})}}
-function fireworks(){const c=fire.ctx;c.clearRect(0,0,fire.w,fire.h);if(Math.random()<.012)burst();bursts=bursts.filter(b=>b.life>0);bursts.forEach(b=>{b.x+=b.dx;b.y+=b.dy;b.dy+=.025;b.life--;c.fillStyle=`hsla(${b.hue},85%,58%,${b.life/43})`;c.beginPath();c.arc(b.x,b.y,1.5,0,Math.PI*2);c.fill()});requestAnimationFrame(fireworks)}
+
+function burst(){
+ const x=Math.random()<.5?rand(35,100):rand(fire.w-100,fire.w-35);
+ const y=rand(95,fire.h*.55);
+ const hue=rand(35,48);
+
+ for(let i=0;i<34;i++){
+  const a=i/34*Math.PI*2;
+  const v=rand(1,2.5);
+  bursts.push({
+   x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,
+   life:rand(28,43),hue
+  });
+ }
+}
+
+function fireworks(){
+ const c=fire.ctx;
+ c.clearRect(0,0,fire.w,fire.h);
+
+ if(Math.random()<.012)burst();
+
+ bursts=bursts.filter(b=>b.life>0);
+
+ bursts.forEach(b=>{
+  b.x+=b.dx;
+  b.y+=b.dy;
+  b.dy+=.025;
+  b.life--;
+
+  c.fillStyle=`hsla(${b.hue},85%,58%,${b.life/43})`;
+  c.beginPath();
+  c.arc(b.x,b.y,1.5,0,Math.PI*2);
+  c.fill();
+ });
+
+ requestAnimationFrame(fireworks);
+}
 fireworks();
 
-// Install prompt on supported browsers. On iPhone, use Share > Add to Home Screen.
+
+/* CÀI ĐẶT PWA */
+
 let deferredPrompt;
 const installBtn=document.getElementById('installBtn');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.classList.add('show')});
-installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.classList.remove('show')});
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.error));
+
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ installBtn.classList.add('show');
+});
+
+installBtn.addEventListener('click',async()=>{
+ if(!deferredPrompt)return;
+ deferredPrompt.prompt();
+ await deferredPrompt.userChoice;
+ deferredPrompt=null;
+ installBtn.classList.remove('show');
+});
+
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+ });
+}
 </script>
 </body>
 </html>
